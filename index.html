@@ -1,0 +1,999 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Página educativa sobre la Cultura de la Paz y el cambio climático.">
+    <title>Cultura de la Paz | Un futuro en armonía</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --verde: #46E08A;
+            --verde-claro: #73E046;
+            --verde-oscuro: #174C35;
+            --verde-fondo: #0D1913;
+            --fondo-secundario: #14251B;
+            --blanco: #F2F7F3;
+            --gris: #AAB8AE;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--verde-fondo);
+            color: var(--blanco);
+            line-height: 1.7;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        header {
+            width: 100%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            background: rgba(13, 25, 19, 0.92);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(115, 224, 70, 0.15);
+        }
+
+        .navbar {
+            max-width: 1200px;
+            height: 80px;
+            margin: auto;
+            padding: 0 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: 800;
+            color: var(--verde);
+        }
+
+        .logo span {
+            color: white;
+        }
+
+        .menu {
+            display: flex;
+            align-items: center;
+            gap: 35px;
+        }
+
+        .menu a {
+            font-size: 14px;
+            color: var(--gris);
+            transition: 0.3s;
+        }
+
+        .menu a:hover {
+            color: var(--verde);
+            transform: translateY(-3px);
+        }
+
+        .menu .boton-menu {
+            background: var(--verde);
+            color: #102218;
+            padding: 10px 22px;
+            border-radius: 30px;
+            font-weight: 700;
+        }
+
+        .menu .boton-menu:hover {
+            background: var(--verde-claro);
+            color: #102218;
+        }
+
+        .hero {
+            min-height: 750px;
+            padding: 150px 25px 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(rgba(8, 23, 14, 0.82), rgba(8, 23, 14, 0.94));
+        }
+
+        .hero-contenido {
+            max-width: 900px;
+        }
+
+        .etiqueta {
+            display: inline-block;
+            padding: 8px 20px;
+            border: 1px solid var(--verde);
+            border-radius: 30px;
+            color: var(--verde);
+            font-size: 12px;
+            letter-spacing: 2px;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 {
+            font-size: clamp(40px, 7vw, 75px);
+            line-height: 1.15;
+            margin-bottom: 25px;
+            font-weight: 800;
+        }
+
+        .hero h1 span {
+            color: var(--verde);
+        }
+
+        .hero p {
+            max-width: 700px;
+            margin: auto;
+            color: #C3D0C7;
+            font-size: 16px;
+        }
+
+        .boton {
+            display: inline-block;
+            margin-top: 35px;
+            background: var(--verde);
+            color: #102218;
+            padding: 14px 30px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .boton:hover {
+            transform: translateY(-5px);
+            background: var(--verde-claro);
+        }
+
+        section {
+            padding: 100px 25px;
+        }
+
+        .contenedor {
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        .encabezado {
+            text-align: center;
+            margin-bottom: 55px;
+        }
+
+        .encabezado small {
+            color: var(--verde);
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .encabezado h2 {
+            font-size: clamp(30px, 4vw, 43px);
+            margin: 12px 0;
+        }
+
+        .encabezado p {
+            color: var(--gris);
+            max-width: 650px;
+            margin: auto;
+            font-size: 14px;
+        }
+
+        .introduccion {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .introduccion h3 {
+            font-size: 29px;
+            margin-bottom: 20px;
+        }
+
+        .introduccion p {
+            color: var(--gris);
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .valores {
+            background: var(--fondo-secundario);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .tarjeta {
+            background: #1A3022;
+            padding: 30px;
+            border: 1px solid rgba(115, 224, 70, 0.12);
+            border-radius: 18px;
+            transition: 0.3s;
+        }
+
+        .tarjeta:hover {
+            transform: translateY(-7px);
+            border-color: var(--verde);
+        }
+
+        .numero {
+            color: var(--verde);
+            font-size: 30px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .tarjeta h3 {
+            margin-bottom: 12px;
+            font-size: 19px;
+        }
+
+        .tarjeta p {
+            color: var(--gris);
+            font-size: 13px;
+        }
+
+        .clima {
+            background: var(--verde-fondo);
+        }
+
+        .clima-contenido {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 45px;
+            align-items: start;
+        }
+
+        .clima-contenido h3 {
+            font-size: 28px;
+            margin-bottom: 18px;
+        }
+
+        .clima-contenido p {
+            color: var(--gris);
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .dato {
+            padding: 20px;
+            background: var(--fondo-secundario);
+            border-left: 4px solid var(--verde);
+            border-radius: 8px;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+
+        .dato strong {
+            color: var(--verde);
+        }
+
+        .efectos {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .efecto {
+            padding: 22px;
+            background: #1A3022;
+            border-radius: 12px;
+            transition: 0.3s;
+        }
+
+        .efecto:hover {
+            transform: translateY(-5px);
+        }
+
+        .efecto h4 {
+            color: var(--verde);
+            margin-bottom: 8px;
+        }
+
+        .efecto p {
+            font-size: 12px;
+            margin: 0;
+        }
+
+        .acciones {
+            background: var(--fondo-secundario);
+        }
+
+        .acciones-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .accion {
+            padding: 35px;
+            background: #1A3022;
+            border-radius: 18px;
+            border: 1px solid rgba(115, 224, 70, 0.15);
+        }
+
+        .accion h3 {
+            font-size: 23px;
+            color: var(--verde);
+            margin-bottom: 20px;
+        }
+
+        .accion ul {
+            list-style: none;
+        }
+
+        .accion li {
+            color: var(--gris);
+            font-size: 14px;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.07);
+        }
+
+        .accion li::before {
+            content: "✓";
+            color: var(--verde);
+            font-weight: bold;
+            margin-right: 12px;
+        }
+
+        .reflexion {
+            text-align: center;
+            padding: 85px 25px;
+            background: linear-gradient(120deg, #174C35, #1A3022);
+        }
+
+        .reflexion h2 {
+            font-size: 32px;
+            margin-bottom: 18px;
+        }
+
+        .reflexion p {
+            max-width: 750px;
+            margin: auto;
+            color: #D3E4D8;
+            font-size: 15px;
+        }
+
+        .recursos {
+            background: var(--verde-fondo);
+        }
+
+        .recursos-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .recurso {
+            background: var(--fondo-secundario);
+            padding: 30px;
+            border-radius: 16px;
+            border: 1px solid rgba(115, 224, 70, 0.12);
+            transition: 0.3s;
+        }
+
+        .recurso:hover {
+            transform: translateY(-6px);
+            border-color: var(--verde);
+        }
+
+        .recurso-info h3 {
+            margin-bottom: 10px;
+            font-size: 18px;
+            color: var(--verde);
+        }
+
+        .recurso-info p {
+            color: var(--gris);
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+
+        .enlace {
+            color: var(--verde);
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .enlace:hover {
+            text-decoration: underline;
+        }
+
+        .fuentes {
+            background: var(--fondo-secundario);
+        }
+
+        .fuentes-lista {
+            max-width: 800px;
+            margin: auto;
+            display: grid;
+            gap: 15px;
+        }
+
+        .fuente {
+            padding: 20px 25px;
+            background: #1A3022;
+            border-radius: 12px;
+            border-left: 4px solid var(--verde);
+        }
+
+        .fuente h3 {
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .fuente p {
+            color: var(--gris);
+            font-size: 13px;
+        }
+
+        .fuente a {
+            color: var(--verde);
+            font-size: 13px;
+            overflow-wrap: anywhere;
+        }
+
+        footer {
+            background: #080F0B;
+            padding: 35px 25px;
+            text-align: center;
+        }
+
+        footer h3 {
+            color: var(--verde);
+            margin-bottom: 10px;
+        }
+
+        footer p {
+            color: var(--gris);
+            font-size: 12px;
+        }
+
+        .volver {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background: var(--verde);
+            color: #102218;
+            padding: 12px 16px;
+            border-radius: 50%;
+            font-weight: bold;
+            z-index: 900;
+        }
+
+        @media (max-width: 850px) {
+            .menu {
+                gap: 18px;
+            }
+
+            .introduccion,
+            .clima-contenido {
+                grid-template-columns: 1fr;
+            }
+
+            .grid,
+            .recursos-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .navbar {
+                height: auto;
+                min-height: 75px;
+                padding: 15px;
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .menu {
+                width: 100%;
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 10px 16px;
+            }
+
+            .menu a {
+                font-size: 12px;
+            }
+
+            .hero {
+                padding-top: 180px;
+                min-height: 650px;
+            }
+
+            section {
+                padding: 75px 18px;
+            }
+
+            .grid,
+            .acciones-grid,
+            .recursos-grid,
+            .efectos {
+                grid-template-columns: 1fr;
+            }
+
+            .accion,
+            .tarjeta {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <nav class="navbar">
+        <a href="inicio.html" class="logo">CULTURA<span>+</span></a>
+
+        <div class="menu">
+            <a href="inicio.html">Inicio</a>
+            <a href="desarrollo.html">Desarrollo</a>
+            <a href="cierre.html" class="boton-menu">Cierre</a>
+        </div>
+    </nav>
+</header>
+
+<main>
+
+    <section class="hero" id="inicio">
+        <div class="hero-contenido">
+            <span class="etiqueta">EDUCACIÓN • RESPETO • SOSTENIBILIDAD</span>
+
+            <h1>
+                Un mundo mejor comienza con una
+                <span>Cultura de Paz</span>
+            </h1>
+
+            <p>
+                Construir una sociedad pacífica también significa
+                cuidar nuestro planeta. El respeto, la solidaridad
+                y la responsabilidad ambiental son fundamentales
+                para lograr un futuro sostenible.
+            </p>
+
+            <a href="#cultura" class="boton">Explorar contenido</a>
+        </div>
+    </section>
+
+    <section id="cultura">
+        <div class="contenedor">
+
+            <div class="encabezado">
+                <small>01 / CONOCE EL CONCEPTO</small>
+                <h2>¿Qué es la Cultura de la Paz?</h2>
+                <p>
+                    Comprender la importancia de convivir en armonía
+                    para construir una sociedad más justa.
+                </p>
+            </div>
+
+            <div class="introduccion">
+                <h3>La paz se construye todos los días</h3>
+
+                <p>
+                    La Cultura de la Paz es un conjunto de valores,
+                    actitudes, comportamientos y formas de vida que
+                    rechazan la violencia y promueven el respeto
+                    de los derechos humanos.
+                </p>
+
+                <p>
+                    Busca solucionar los conflictos mediante el
+                    diálogo, la cooperación y la comprensión,
+                    fomentando relaciones basadas en la igualdad,
+                    la justicia y la solidaridad.
+                </p>
+
+                <p>
+                    No significa solamente vivir sin guerras,
+                    sino aprender a resolver nuestras diferencias
+                    de manera pacífica y respetuosa.
+                </p>
+
+                <p>
+                    También implica participar activamente en
+                    nuestra comunidad, respetar las opiniones
+                    de los demás y promover condiciones que
+                    permitan a todas las personas vivir con dignidad.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="valores">
+        <div class="contenedor">
+
+            <div class="encabezado">
+                <small>VALORES FUNDAMENTALES</small>
+                <h2>Los pilares de la paz</h2>
+                <p>
+                    Estos valores permiten construir relaciones
+                    saludables y una convivencia respetuosa.
+                </p>
+            </div>
+
+            <div class="grid">
+
+                <article class="tarjeta">
+                    <div class="numero">01</div>
+                    <h3>Respeto</h3>
+                    <p>
+                        Reconocer la dignidad, las opiniones,
+                        los derechos y las diferencias de todas
+                        las personas.
+                    </p>
+                </article>
+
+                <article class="tarjeta">
+                    <div class="numero">02</div>
+                    <h3>Tolerancia</h3>
+                    <p>
+                        Aceptar que existen distintas formas de
+                        pensar, creer y vivir, sin recurrir a
+                        la discriminación.
+                    </p>
+                </article>
+
+                <article class="tarjeta">
+                    <div class="numero">03</div>
+                    <h3>Igualdad</h3>
+                    <p>
+                        Garantizar que todas las personas tengan
+                        las mismas oportunidades y sean tratadas
+                        con dignidad.
+                    </p>
+                </article>
+
+                <article class="tarjeta">
+                    <div class="numero">04</div>
+                    <h3>Solidaridad</h3>
+                    <p>
+                        Apoyar a quienes lo necesitan y trabajar
+                        en conjunto para mejorar las condiciones
+                        de nuestra comunidad.
+                    </p>
+                </article>
+
+                <article class="tarjeta">
+                    <div class="numero">05</div>
+                    <h3>Diálogo</h3>
+                    <p>
+                        Escuchar, expresar ideas y llegar a
+                        acuerdos mediante una comunicación
+                        respetuosa.
+                    </p>
+                </article>
+
+                <article class="tarjeta">
+                    <div class="numero">06</div>
+                    <h3>Resolución pacífica</h3>
+                    <p>
+                        Resolver desacuerdos sin violencia,
+                        buscando soluciones justas que
+                        beneficien a las partes involucradas.
+                    </p>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="clima" id="clima">
+        <div class="contenedor">
+
+            <div class="encabezado">
+                <small>02 / UN PROBLEMA GLOBAL</small>
+                <h2>Cambio climático y Cultura de Paz</h2>
+                <p>
+                    La protección del medio ambiente también
+                    es una forma de construir paz.
+                </p>
+            </div>
+
+            <div class="clima-contenido">
+
+                <div>
+                    <h3>¿Cómo se relacionan?</h3>
+
+                    <p>
+                        El cambio climático es una transformación
+                        a largo plazo de las temperaturas y los
+                        patrones climáticos. Actualmente, sus
+                        principales causas están relacionadas
+                        con las actividades humanas, especialmente
+                        la quema de combustibles fósiles.
+                    </p>
+
+                    <p>
+                        Sus consecuencias pueden provocar escasez
+                        de agua, pérdida de cultivos, desplazamientos
+                        de población y dificultades económicas.
+                    </p>
+
+                    <p>
+                        Estos problemas pueden aumentar las
+                        desigualdades y generar tensiones entre
+                        comunidades por el acceso a recursos
+                        esenciales.
+                    </p>
+
+                    <p>
+                        Por eso, la Cultura de la Paz promueve
+                        la cooperación, la justicia ambiental y
+                        la solidaridad para enfrentar los desafíos
+                        climáticos sin violencia.
+                    </p>
+
+                    <div class="dato">
+                        <strong>Una responsabilidad compartida:</strong>
+                        cuidar el planeta requiere la participación
+                        de gobiernos, comunidades, organizaciones
+                        y ciudadanos.
+                    </div>
+                </div>
+
+                <div class="efectos">
+
+                    <div class="efecto">
+                        <h4>Ambientales</h4>
+                        <p>
+                            Sequías, inundaciones, pérdida de
+                            biodiversidad y aumento de temperaturas.
+                        </p>
+                    </div>
+
+                    <div class="efecto">
+                        <h4>Sociales</h4>
+                        <p>
+                            Desigualdad, desplazamientos y
+                            conflictos por recursos naturales.
+                        </p>
+                    </div>
+
+                    <div class="efecto">
+                        <h4>Económicos</h4>
+                        <p>
+                            Daños a cultivos, viviendas,
+                            infraestructura y actividades productivas.
+                        </p>
+                    </div>
+
+                    <div class="efecto">
+                        <h4>Calidad de vida</h4>
+                        <p>
+                            Riesgos para la salud, alimentación,
+                            disponibilidad de agua y bienestar.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="acciones" id="acciones">
+        <div class="contenedor">
+
+            <div class="encabezado">
+                <small>03 / PASAR A LA ACCIÓN</small>
+                <h2>¿Qué podemos hacer?</h2>
+                <p>
+                    Cada acción cuenta. Los cambios individuales
+                    y colectivos pueden ayudar a proteger el
+                    medio ambiente y fortalecer la convivencia.
+                </p>
+            </div>
+
+            <div class="acciones-grid">
+
+                <article class="accion">
+                    <h3>Acciones individuales</h3>
+
+                    <ul>
+                        <li>Ahorrar agua y evitar desperdiciarla.</li>
+                        <li>Separar los residuos y reciclar.</li>
+                        <li>Evitar el uso innecesario de plásticos.</li>
+                        <li>Apagar las luces y aparatos que no utilizamos.</li>
+                        <li>Utilizar medios de transporte sostenibles.</li>
+                        <li>Respetar a las personas y escuchar sus opiniones.</li>
+                        <li>Resolver desacuerdos mediante el diálogo.</li>
+                    </ul>
+                </article>
+
+                <article class="accion">
+                    <h3>Acciones colectivas</h3>
+
+                    <ul>
+                        <li>Organizar campañas de limpieza comunitaria.</li>
+                        <li>Realizar jornadas de reforestación.</li>
+                        <li>Promover programas de reciclaje escolar.</li>
+                        <li>Crear espacios de diálogo y convivencia.</li>
+                        <li>Apoyar proyectos de educación ambiental.</li>
+                        <li>Proteger las áreas verdes de la comunidad.</li>
+                        <li>Participar en actividades solidarias.</li>
+                    </ul>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="reflexion">
+        <h2>La paz también significa cuidar nuestro hogar</h2>
+
+        <p>
+            No podemos construir un futuro pacífico si destruimos
+            el entorno del que dependemos. Respetar a los demás
+            también implica respetar la naturaleza, proteger
+            los recursos y pensar en las próximas generaciones.
+            El cambio comienza con nuestras decisiones.
+        </p>
+
+        <a href="#recursos" class="boton">Conoce más</a>
+    </section>
+
+    <section class="recursos" id="recursos">
+        <div class="contenedor">
+
+            <div class="encabezado">
+                <small>04 / INFORMACIÓN COMPLEMENTARIA</small>
+                <h2>Recursos digitales</h2>
+                <p>
+                    Conoce organizaciones y plataformas que
+                    ofrecen información sobre la Cultura de la Paz
+                    y el cuidado ambiental.
+                </p>
+            </div>
+
+            <div class="recursos-grid">
+
+                <article class="recurso">
+                    <div class="recurso-info">
+                        <h3>Información ambiental</h3>
+                        <p>
+                            Consulta información sobre las causas,
+                            consecuencias y posibles soluciones
+                            del cambio climático.
+                        </p>
+                        <a href="https://www.un.org/es/climatechange"
+                           target="_blank" rel="noopener noreferrer" class="enlace">
+                            Consultar información →
+                        </a>
+                    </div>
+                </article>
+
+                <article class="recurso">
+                    <div class="recurso-info">
+                        <h3>Educación y Cultura de Paz</h3>
+                        <p>
+                            Aprende sobre educación, derechos humanos,
+                            convivencia pacífica y desarrollo sostenible.
+                        </p>
+                        <a href="https://www.unesco.org/es"
+                           target="_blank" rel="noopener noreferrer" class="enlace">
+                            Visitar UNESCO →
+                        </a>
+                    </div>
+                </article>
+
+                <article class="recurso">
+                    <div class="recurso-info">
+                        <h3>Paz y seguridad</h3>
+                        <p>
+                            Conoce las iniciativas internacionales
+                            que buscan promover la paz y la seguridad
+                            entre las sociedades.
+                        </p>
+                        <a href="https://www.un.org/es/peace-and-security"
+                           target="_blank" rel="noopener noreferrer" class="enlace">
+                            Conocer más →
+                        </a>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="fuentes">
+        <div class="contenedor">
+
+            <div class="encabezado">
+                <small>05 / INFORMACIÓN CONFIABLE</small>
+                <h2>Fuentes de consulta</h2>
+                <p>
+                    Organizaciones internacionales que ofrecen
+                    información educativa y científica.
+                </p>
+            </div>
+
+            <div class="fuentes-lista">
+
+                <div class="fuente">
+                    <h3>Organización de las Naciones Unidas (ONU)</h3>
+                    <p>Información sobre paz, seguridad y derechos humanos.</p>
+                    <a href="https://www.un.org/es/"
+                       target="_blank" rel="noopener noreferrer">
+                        https://www.un.org/es/
+                    </a>
+                </div>
+
+                <div class="fuente">
+                    <h3>UNESCO</h3>
+                    <p>
+                        Educación, cultura de paz, derechos humanos
+                        y desarrollo sostenible.
+                    </p>
+                    <a href="https://www.unesco.org/es"
+                       target="_blank" rel="noopener noreferrer">
+                        https://www.unesco.org/es
+                    </a>
+                </div>
+
+                <div class="fuente">
+                    <h3>ONU - Acción por el clima</h3>
+                    <p>
+                        Causas, consecuencias y soluciones
+                        relacionadas con el cambio climático.
+                    </p>
+                    <a href="https://www.un.org/es/climatechange"
+                       target="_blank" rel="noopener noreferrer">
+                        https://www.un.org/es/climatechange
+                    </a>
+                </div>
+
+                <div class="fuente">
+                    <h3>Programa de las Naciones Unidas para el Medio Ambiente</h3>
+                    <p>
+                        Información sobre conservación,
+                        sostenibilidad y protección ambiental.
+                    </p>
+                    <a href="https://www.unep.org/es"
+                       target="_blank" rel="noopener noreferrer">
+                        https://www.unep.org/es
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <h3>CULTURA+ | Cultura de la Paz</h3>
+
+    <p>
+        Un futuro sostenible comienza con respeto,
+        solidaridad y responsabilidad.
+    </p>
+
+    <p style="margin-top: 15px;">
+        Proyecto educativo · 2026
+    </p>
+</footer>
+
+<a href="#inicio" class="volver" aria-label="Volver al inicio">↑</a>
+
+</body>
+</html>
